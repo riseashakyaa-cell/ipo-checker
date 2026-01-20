@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;IPO Probability Checker&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { font-family: Arial, sans-serif; background:#0f172a; color:#e5e7eb; margin:0; padding:0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.container { max-width: 720px; margin: 40px auto; background:#020617; padding:24px; border-radius:16px; box-shadow:0 20px 40px rgba(0,0,0,.4); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 { font-size: 28px; margin-bottom: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p { color:#94a3b8; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>label { display:block; margin-top:16px; font-weight:600; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>select, input { width:100%; padding:12px; margin-top:6px; border-radius:10px; border:none; background:#020617; color:#e5e7eb; box-shadow: inset 0 0 0 1px #1e293b; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button { margin-top:24px; width:100%; padding:14px; border-radius:12px; border:none; background:#22c55e; color:#052e16; font-size:16px; font-weight:700; cursor:pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result { margin-top:24px; padding:16px; border-radius:12px; background:#020617; box-shadow: inset 0 0 0 1px #1e293b; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.score { font-size:36px; font-weight:800; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge { display:inline-block; padding:6px 12px; border-radius:999px; font-weight:700; margin-top:8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.high { background:#22c55e; color:#052e16; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.medium { background:#facc15; color:#422006; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.low { background:#ef4444; color:#450a0a; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer { text-align:center; margin-top:24px; color:#64748b; font-size:14px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;IPO Probability Checker&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Estimate your IPO allotment probability based on common demand factors.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Number of Demat Accounts Applying&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="accounts" placeholder="e.g. 1" value="1" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Issue Size (in crores)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="issueSize"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="3"&gt;Below 50&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="2"&gt;50 – 100&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="1"&gt;Above 100&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Sector Popularity&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="sector"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="1"&gt;High (Hydro, Finance)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="2"&gt;Medium&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="3"&gt;Low&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Retail Quota Percentage&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="quota"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="3"&gt;Above 50%&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="2"&gt;40 – 50%&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="1"&gt;Below 40%&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="calculate()"&gt;Check Probability&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="result" id="result" style="display:none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="score" id="score"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="badge" id="badge"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="note"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer&gt;Educational estimate only • Not financial advice&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function calculate() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const accounts = Number(document.getElementById('accounts').value || 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const issueSize = Number(document.getElementById('issueSize').value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sector = Number(document.getElementById('sector').value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const quota = Number(document.getElementById('quota').value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let baseScore = issueSize + sector + quota;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let adjustedScore = baseScore / accounts;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let probability = Math.min(90, Math.round(adjustedScore * 10));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let label = 'Low Chance';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let cls = 'low';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let note = 'Highly oversubscribed IPO. Apply but expect tough odds.';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (probability &gt;= 60) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label = 'High Chance';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cls = 'high';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>note = 'Relatively better odds compared to typical IPOs.';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (probability &gt;= 35) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label = 'Medium Chance';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cls = 'medium';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>note = 'Average demand expected. Allocation is uncertain.';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('result').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('score').innerText = probability + '%';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const badge = document.getElementById('badge');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>badge.innerText = label;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>badge.className = 'badge ' + cls;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('note').innerText = note;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
